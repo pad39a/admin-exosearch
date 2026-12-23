@@ -7,6 +7,19 @@ Admin portal for https://admin.exosearch.io. Next.js (App Router) on Vercel, wit
 1. Copy `.env.example` to `.env.local` and add the Clerk **development** keys.
 2. Run `npm install`, then `npm run dev`, and open http://localhost:3000.
 
+## Input forms
+
+Both forms require sign-in and send their entries by email through Web3Forms. Nothing is saved to a database.
+
+| Form | Page | Component | Web3Forms key starts with |
+|---|---|---|---|
+| Company Input Form | `/company` | `components/CompanyForm.tsx` | `4bd5f238` |
+| Product Input Form - Thrusters | `/thrusters` | `components/ThrusterForm.tsx` | `cb6e2223` |
+
+Each key delivers to the email address it was created for. The keys are public by design and are visible in the browser, so signing in protects the pages, not the Web3Forms endpoint.
+
+If a form uses the Web3Forms "Restrict to Domain" setting, set it to `admin.exosearch.io`. Submissions from localhost then stop working.
+
 ## Protecting new pages
 
 `proxy.ts` does not block any route. Every page, route handler and server action must check the session itself, or it is **public**:
