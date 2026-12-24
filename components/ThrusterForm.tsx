@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, ReactNode, useEffect, useRef, useState } from "react";
+import SpamTrap from "@/components/SpamTrap";
 import { submitToWeb3Forms } from "@/lib/web3forms";
 
 // Access key for the Web3Forms form "Product Input form - Thrusters".
@@ -714,6 +715,7 @@ export default function ThrusterForm() {
                 </div>
 
                 <form ref={formRef} onSubmit={handleSubmit}>
+                  <SpamTrap />
                   <fieldset
                     hidden={step !== 1}
                     disabled={step !== 1}

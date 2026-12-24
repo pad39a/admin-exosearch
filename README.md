@@ -9,20 +9,20 @@ Admin portal for https://admin.exosearch.io. Next.js (App Router) on Vercel, wit
 
 ## Input forms
 
-Both forms require sign-in and send their entries by email through Web3Forms. Nothing is saved to a database.
+Both forms are public, so manufacturers can fill them in from a link without an account. The home page requires sign-in. Entries are sent by email through Web3Forms. Nothing is saved to a database.
 
 | Form | Page | Component | Web3Forms key starts with |
 |---|---|---|---|
 | Company Input Form | `/company` | `components/CompanyForm.tsx` | `4bd5f238` |
-| Product Input Form - Thrusters | `/thrusters` | `components/ThrusterForm.tsx` | `cb6e2223` |
+| Product Input Form - Thrusters | `/products/thrusters` | `components/ThrusterForm.tsx` | `cb6e2223` |
 
-Each key delivers to the email address it was created for. The keys are public by design and are visible in the browser, so signing in protects the pages, not the Web3Forms endpoint.
+Each key delivers to the email address it was created for. The keys are public by design and are visible in the browser.
 
 If a form uses the Web3Forms "Restrict to Domain" setting, set it to `admin.exosearch.io`. Submissions from localhost then stop working.
 
 ## Protecting new pages
 
-`proxy.ts` does not block any route. Every page, route handler and server action must check the session itself, or it is **public**:
+`proxy.ts` does not block any route. Except for the public input forms above, every page, route handler and server action must check the session itself, or it is **public**:
 
 ```ts
 import { auth } from "@clerk/nextjs/server";

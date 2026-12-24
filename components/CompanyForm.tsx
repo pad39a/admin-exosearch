@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, ReactNode, useState } from "react";
+import SpamTrap from "@/components/SpamTrap";
 import { submitToWeb3Forms } from "@/lib/web3forms";
 
 function Icon({
@@ -487,8 +488,8 @@ export default function App() {
                     You&apos;re all set
                   </h2>
                   <p className="mt-3 text-sm leading-6 text-slate-500">
-                    Thanks for sharing your details. Your client profile has
-                    been created successfully.
+                    Thanks for sharing your details. Your company information
+                    has been sent to our team.
                   </p>
                   <button
                     type="button"
@@ -498,7 +499,7 @@ export default function App() {
                     }}
                     className="mt-8 rounded-xl bg-[#29245b] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#35306c]"
                   >
-                    Add another client
+                    Add another company
                   </button>
                 </div>
               ) : (
@@ -518,8 +519,8 @@ export default function App() {
                   </div>
 
                   <form onSubmit={handleSubmit}>
-                    {step === 1 ? (
-                      <div className="space-y-6">
+                    <SpamTrap />
+                    <fieldset hidden={step !== 1} disabled={step !== 1} className="min-w-0 space-y-6">
                         <Field id="manufacturer" label="Manufacturer" required>
                           <input
                             className={inputClass}
@@ -629,9 +630,8 @@ export default function App() {
                             ))}
                           </select>
                         </Field>
-                      </div>
-                    ) : (
-                      <div className="space-y-6">
+                      </fieldset>
+                    <fieldset hidden={step !== 2} disabled={step !== 2} className="min-w-0 space-y-6">
                         <div className="grid gap-5 sm:grid-cols-2">
                           <Field id="quality_system" label="Quality system" required>
                             <select
@@ -738,9 +738,7 @@ export default function App() {
                             required
                           />
                         </Field>
-                      </div>
-                    )}
-
+                      </fieldset>
                     <div className="mt-9 flex items-center justify-between border-t border-slate-100 pt-6">
                       {step === 2 ? (
                         <button
