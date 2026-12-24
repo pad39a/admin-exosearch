@@ -738,6 +738,14 @@ export default function App() {
                             required
                           />
                         </Field>
+                        <Field id="message" label="Message (optional)">
+                          <textarea
+                            className={`${inputClass} h-28 resize-none py-3`}
+                            id="message"
+                            name="message"
+                            placeholder="Anything else you'd like our team to know"
+                          />
+                        </Field>
                       </fieldset>
                     <div className="mt-9 flex items-center justify-between border-t border-slate-100 pt-6">
                       {step === 2 ? (
