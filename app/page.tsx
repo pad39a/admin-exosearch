@@ -9,7 +9,7 @@ const forms = [
     description: "Add a manufacturer's contact details and public profile.",
   },
   {
-    href: "/thrusters",
+    href: "/products/thrusters",
     title: "Product Input Form - Thrusters",
     description: "Add a thruster product, its specifications, and files.",
   },
